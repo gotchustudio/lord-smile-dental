@@ -26,6 +26,11 @@
         "postalCode": "44600",
         "addressCountry": "NP"
       },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 27.7260626,
+        "longitude": 85.2867268
+      },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "5.0",
@@ -438,8 +443,41 @@
     .contact-detail a:hover { color: var(--emerald); }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
     .contact-actions .button { min-height: 46px; padding: 12px 15px; font-size: 12px; }
-    .map-panel { position: relative; min-height: 480px; background: var(--pale-mint); }
-    .map-panel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .map-panel { position: relative; min-height: 480px; overflow: hidden; background: var(--pale-mint); }
+    .map-panel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.82) contrast(.96); }
+    .map-label {
+      position: absolute;
+      z-index: 2;
+      right: 18px;
+      bottom: 18px;
+      left: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border: 1px solid rgba(7,87,71,.1);
+      border-radius: 13px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 12px 32px -18px rgba(7,87,71,.55);
+      backdrop-filter: blur(10px);
+    }
+    .map-label-main { min-width: 0; }
+    .map-label strong { display: block; color: var(--deep-green); font: 800 13px/1.3 "Manrope", sans-serif; }
+    .map-label span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .map-label a {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: none;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--emerald);
+      transition: transform .2s, background .2s;
+    }
+    .map-label a:hover { transform: translateY(-2px); background: var(--deep-green); }
+    .map-label svg { width: 18px; height: 18px; }
 
     footer { padding: 62px 0 24px; color: rgba(255,255,255,.7); background: #063F35; }
     .footer-grid { display: grid; grid-template-columns: 1.3fr .7fr 1fr; gap: 55px; }
@@ -541,6 +579,10 @@
       .form-actions { display: grid; }
       .contact-info { padding: 27px 22px; }
       .map-panel { min-height: 310px; }
+      .map-label { right: 10px; bottom: 10px; left: 10px; padding: 11px 12px; }
+      .map-label strong { font-size: 12px; }
+      .map-label span { font-size: 10px; }
+      .map-label a { width: 34px; height: 34px; }
       .footer-grid { grid-template-columns: 1fr; gap: 30px; }
       .footer-brand { grid-column: auto; }
       .footer-bottom { margin-top: 34px; }
@@ -837,7 +879,7 @@
               <div><h3>Opening hours</h3><p>Contact the clinic for opening hours.</p></div>
             </div>
             <div class="contact-actions">
-              <a class="button button-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=P7GP%2B9MX%2C%20Kathmandu%2C%20Bagmati%20Province%2044600%2C%20Nepal" target="_blank" rel="noopener noreferrer">
+              <a class="button button-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lord%20Smile%20Dental%20Clinic&amp;destination_place_id=ChIJrZpUEwAZ6zkRj6n26RB_Bpg" target="_blank" rel="noopener noreferrer">
                 Google Maps directions
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
               </a>
@@ -845,7 +887,16 @@
             </div>
           </div>
           <div class="map-panel">
-            <iframe title="Map showing Lord Smile Dental Clinic in Kathmandu" src="https://maps.google.com/maps?q=P7GP%2B9MX%2C%20Kathmandu%2C%20Bagmati%20Province%2044600%2C%20Nepal&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe title="Google Maps location for Lord Smile Dental Clinic at P7GP+9MX in Kathmandu" src="https://maps.google.com/maps?q=loc%3A27.7260626%2C85.2867268&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="map-label">
+              <div class="map-label-main">
+                <strong>Lord Smile Dental Clinic</strong>
+                <span>P7GP+9MX · Kathmandu, Bagmati Province 44600</span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Lord%20Smile%20Dental%20Clinic&amp;query_place_id=ChIJrZpUEwAZ6zkRj6n26RB_Bpg" target="_blank" rel="noopener noreferrer" aria-label="Open Lord Smile Dental Clinic's Google Maps business listing">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m-1-6L10 14"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
